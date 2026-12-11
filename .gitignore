@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local environment configuration and secrets
+.env*
+!.env.example
+
+# Local chess data and user-generated artifacts
+/data/games/*.pgn
+/data/training_pgn/*.pgn
+/data/processed/*
+!/data/processed/.gitkeep
+/data/models/*
+!/data/models/.gitkeep
+/data/reports/*
+!/data/reports/.gitkeep
+
+# Editors and operating systems
+.vscode/.ropeproject/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local engine binaries are never committed
+/stockfish.exe
+/stockfish
+/engines/

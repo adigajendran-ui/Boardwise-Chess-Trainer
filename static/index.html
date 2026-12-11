@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <meta name="description" content="Boardwise is a local-first chess training studio with Stockfish analysis, opening insights, and game review.">
+  <title>Boardwise — Chess Training Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Boardwise home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span class="brand-copy"><strong>boardwise</strong><small>CHESS TRAINING STUDIO</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="engine-pill" id="engine-status" role="status"><span class="status-dot"></span><span>Checking engine…</span></div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-row">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL CHESS LAB</p>
+          <h1>Play with purpose.</h1>
+          <p class="hero-subtitle">A focused space to play, understand, and improve every move.</p>
+        </div>
+        <div class="hero-actions">
+          <label class="select-wrap" for="player-color"><span class="sr-only">Choose your side</span>
+            <select id="player-color" aria-label="Play as"><option value="white">Play as White</option><option value="black">Play as Black</option></select>
+          </label>
+          <button class="button button-primary" id="new-game" type="button"><span aria-hidden="true">＋</span> New game</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Session overview">
+        <article class="stat-card"><span class="stat-label">CURRENT OPENING</span><strong id="stat-opening">—</strong><small id="stat-eco">Waiting for a game</small></article>
+        <article class="stat-card"><span class="stat-label">YOUR SIDE</span><strong id="stat-side">—</strong><small id="stat-turn">Start a new game</small></article>
+        <article class="stat-card"><span class="stat-label">MOVES PLAYED</span><strong id="stat-moves">0</strong><small>Full move count</small></article>
+        <article class="stat-card"><span class="stat-label">LAST MOVE REVIEW</span><strong id="stat-review">—</strong><small id="stat-loss">Engine comparison</small></article>
+      </section>
+
+      <section class="workspace">
+        <section class="board-panel panel" aria-label="Chess game">
+          <div class="panel-heading board-heading">
+            <div><p class="eyebrow">LIVE POSITION</p><h2>Game board</h2></div>
+            <div class="board-tools">
+              <button class="subtle-button" id="flip-board" type="button" title="Flip board">⇅ <span>Flip</span></button>
+              <button class="subtle-button" id="undo-move" type="button" disabled title="Undo your last turn">↶ <span>Undo</span></button>
+            </div>
+          </div>
+          <div class="board-layout">
+            <div class="eval-rail" aria-label="Position evaluation">
+              <span class="eval-top" id="eval-black">0.0</span>
+              <div class="eval-track"><div class="eval-white" id="eval-white-fill"></div></div>
+              <span class="eval-bottom" id="eval-white">0.0</span>
+            </div>
+            <div class="board-wrap">
+              <div class="board" id="chessboard" role="grid" aria-label="Chessboard"></div>
+              <div class="board-coordinate-note"><span>♔ White</span><span id="position-status" role="status">Start a new game to play</span><span>Black ♚</span></div>
+            </div>
+          </div>
+          <div class="board-footer">
+            <div class="turn-indicator"><span class="turn-dot" id="turn-dot"></span><span id="turn-label">Game not started</span></div>
+            <div class="footer-actions"><button class="button button-quiet" id="claim-draw" type="button" disabled>Claim draw</button><button class="button button-quiet" id="analyze-position" type="button" disabled>⌕ Analyze</button></div>
+          </div>
+          <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel engine-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ENGINE INSIGHT</p><h2>Position analysis</h2></div><span class="tiny-tag">STOCKFISH</span></div>
+            <div class="analysis-score"><div><span class="muted-label">EVALUATION</span><strong id="score-value">—</strong></div><div class="depth-chip" id="analysis-depth">Depth —</div></div>
+            <p class="analysis-summary" id="analysis-summary">Start a game to see live evaluation and the engine’s preferred continuation.</p>
+            <div class="pv-block"><span class="muted-label">BEST LINE</span><p id="principal-variation">No line available yet.</p></div>
+            <div class="analysis-lines" id="analysis-lines" hidden></div>
+          </section>
+
+          <section class="panel opening-panel">
+            <div class="panel-heading"><div><p class="eyebrow">OPENING EXPLORER</p><h2>Opening identity</h2></div><span class="panel-icon">⌘</span></div>
+            <div class="opening-name" id="opening-name">Awaiting first moves</div>
+            <p class="opening-description" id="opening-description">As the game develops, Boardwise will recognize a known opening sequence.</p>
+            <div class="opening-meta"><span id="opening-eco">ECO —</span><span id="opening-plies">0 matched plies</span></div>
+          </section>
+
+          <section class="panel review-panel">
+            <div class="panel-heading"><div><p class="eyebrow">MOVE QUALITY</p><h2>Last move review</h2></div><span class="panel-icon">✳</span></div>
+            <div class="review-result" id="review-result"><span class="review-mark">—</span><div><strong>No move reviewed</strong><small>Analysis appears after your move.</small></div></div>
+            <div class="review-details" id="review-details"><div><span>Centipawn loss</span><strong>—</strong></div><div><span>Suggested move</span><strong>—</strong></div></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel moves-panel">
+          <div class="panel-heading"><div><p class="eyebrow">GAME RECORD</p><h2>Move history</h2></div><span class="tiny-tag" id="move-count">0 PLIES</span></div>
+          <div class="move-list" id="move-list"><div class="empty-state">Your game will appear here once the first move is played.</div></div>
+        </section>
+        <section class="panel library-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR ARCHIVE</p><h2>Recent games</h2></div><button class="text-button" id="refresh-games" type="button">Refresh ↻</button></div>
+          <div class="game-archive" id="game-archive"><div class="empty-state">Completed games are saved locally on this device.</div></div>
+        </section>
+        <section class="panel study-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PERSONAL STUDY PLAN</p><h2>Study focus</h2></div><span class="panel-icon">✧</span></div>
+          <p class="study-message" id="study-message">Your personal opening insights will appear after enough completed games are saved.</p>
+          <div class="study-list" id="study-list"><div class="empty-state">30+ diverse games unlock personal recommendations.</div></div>
+        </section>
+      </section>
+
+      <footer class="app-footer"><span>BOARDWISE · LOCAL-FIRST CHESS TRAINING</span><span>Engine analysis is advisory. Play, review, improve.</span><a href="/api/docs" target="_blank" rel="noreferrer">API documentation ↗</a></footer>
+    </main>
+  </div>
+
+  <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title">
+    <form method="dialog"><h2 id="promotion-title">Choose your promotion</h2><p>What should your pawn become?</p><div class="promotion-options" id="promotion-options"></div><button class="text-button cancel-promotion" value="cancel">Cancel</button></form>
+  </dialog>
+</body>
+</html>
