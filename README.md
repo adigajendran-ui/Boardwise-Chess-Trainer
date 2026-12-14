@@ -1,6 +1,10 @@
 # Boardwise — Chess Training Studio
 
+[![CI](https://github.com/adigajendran-ui/Boardwise-Chess-Trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/adigajendran-ui/Boardwise-Chess-Trainer/actions/workflows/ci.yml)
+
 Boardwise is a local-first chess training application for playing against Stockfish, exploring openings, reviewing move quality, and building a private game archive. It combines a Python/FastAPI service, the `python-chess` rules and PGN library, a UCI engine adapter, and a responsive browser interface. The library is installed from the pinned `chess` distribution (`chess==1.11.2`) and imported as `chess`.
+
+Use [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) as a checklist when capturing screenshots after a verified local run. The repository does not currently include application screenshots.
 
 > **Status:** Development release. The application has automated regression tests and a reproducible setup. Before relying on a particular computer or publishing a release, run the full test suite and the real-Stockfish checklist in [TESTING.md](TESTING.md). Engine-strength and machine-learning claims are intentionally not presented as benchmark results unless measured on the target environment.
 
@@ -33,7 +37,7 @@ Boardwise source code is distributed under **GNU GPL version 3 only (GPL-3.0-onl
 ## Quick start — Windows / VS Code
 
 1. Install Python 3.11, 3.12, or 3.13 and install Stockfish.
-2. Open the extracted repository folder in VS Code. It is the folder that contains `README.md` and `app.py`.
+2. Open the extracted repository folder (the folder containing `README.md` and `app.py`) in VS Code.
 3. Open the integrated terminal and run:
 
    ```powershell
