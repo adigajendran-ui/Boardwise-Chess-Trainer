@@ -33,7 +33,7 @@ Boardwise source code is distributed under **GNU GPL version 3 only (GPL-3.0-onl
 ## Quick start — Windows / VS Code
 
 1. Install Python 3.11, 3.12, or 3.13 and install Stockfish.
-2. Extract this repository and open the `Boardwise_Chess_Trainer` folder in VS Code.
+2. Open the extracted repository folder in VS Code. It is the folder that contains `README.md` and `app.py`.
 3. Open the integrated terminal and run:
 
    ```powershell
