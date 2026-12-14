@@ -25,9 +25,8 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
 
 def game_group_id(game: chess.pgn.Game) -> str:
-    """Return a stable content-derived group ID, independent of the source filename."""
+    """Group identical mainline games regardless of PGN metadata or source filename."""
     identity = {
-        "headers": sorted((str(key), str(value)) for key, value in game.headers.items()),
         "initial_fen": game.board().fen(),
         "moves": [move.uci() for move in game.mainline_moves()],
     }
