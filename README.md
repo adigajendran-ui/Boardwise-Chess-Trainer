@@ -2,8 +2,6 @@
 
 Boardwise is a local-first chess training application for playing against Stockfish, exploring openings, reviewing move quality, and building a private game archive. It combines a Python/FastAPI service, the `python-chess` rules and PGN library, a UCI engine adapter, and a responsive browser interface. The library is installed from the pinned `chess` distribution (`chess==1.11.2`) and imported as `chess`.
 
-See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the recommended portfolio captures.
-
 > **Status:** Development release. The application has automated regression tests and a reproducible setup. Before relying on a particular computer or publishing a release, run the full test suite and the real-Stockfish checklist in [TESTING.md](TESTING.md). Engine-strength and machine-learning claims are intentionally not presented as benchmark results unless measured on the target environment.
 
 ## Highlights
