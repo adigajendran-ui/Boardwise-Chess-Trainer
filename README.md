@@ -19,10 +19,6 @@ See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the recommended portfolio cap
 - **Responsive interface:** accessible click-to-move and drag-and-drop board controls, promotion chooser, board flip, undo, dark/light theme, and mobile layout.
 - **Local by default:** the server binds to `127.0.0.1`, and the application does not include accounts, analytics, or cloud game uploads.
 
-## Screenshots
-
-Add screenshots captured from your own verified local run to `docs/`. Keep example positions and performance values clearly labelled as illustrative unless they are measured results.
-
 ## Requirements
 
 - Python **3.11–3.13** (Python 3.12 is the default choice in the Windows setup script).
