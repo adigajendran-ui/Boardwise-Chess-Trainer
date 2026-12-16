@@ -9,7 +9,7 @@ call .venv\Scripts\activate.bat
 if exist .env (
   for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do if not "%%A"=="" set "%%A=%%B"
 )
-python scripts\check_environment.py
+python scripts\check_environment.py --allow-missing-engine
 if errorlevel 1 exit /b 1
 python app.py
 endlocal
