@@ -2,8 +2,8 @@
 
 **Project:** Boardwise — Chess Training Studio  
 **Report updated:** December 15, 2026  
-**Source of current automated results:** GitHub Actions, run [#7](https://github.com/adigajendran-ui/Boardwise-Chess-Trainer/actions/runs/49213680730)  
-**Verified commit:** `911edfc3f7dbdf93d7635a7df92a76a21fb54e80`  
+**Source of current automated results:** GitHub Actions, run [#9](https://github.com/adigajendran-ui/Boardwise-Chess-Trainer/actions/runs/49693490916)  
+**Verified commit:** `540ac4ee7cdcdbaf475f19c73352e44c8337dd4d`
 **CI environment:** GitHub-hosted Linux runners, Python 3.11–3.13, Node.js 22
 
 This report supersedes the earlier December 11 package-preparation results. The earlier local environment did not have the pinned `chess` dependency installed, which caused chess-dependent test modules to be skipped. The current GitHub Actions workflow installs the declared development requirements and executes those tests.
